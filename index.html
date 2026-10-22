@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIFT - Against The Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</head>
+
+<body id="top">
+
+    <div id="universe-container">
+        <div id="galaxy-rotation">
+            <div id="stars-small" class="star-layer"></div>
+            <div id="stars-medium" class="star-layer"></div>
+            <div id="stars-large" class="star-layer"></div>
+        </div>
+
+        <div class="nebula nebula-blue"></div>
+        <div class="nebula nebula-purple"></div>
+
+        <div id="shooting-stars"></div>
+    </div>
+
+    <div class="glow" style="top: 5%; left: 5%;"></div>
+    <div class="glow" style="bottom: 10%; right: 5%;"></div>
+
+    <nav>
+        <a href="#top" class="logo-wrapper">
+            <img src="./assets/Wave Logo.png" alt="DRIFT Logo" class="nav-logo-img">
+            <div class="logo-text-group">
+                <span class="main-title">DRIFT</span>
+                <span class="sub-tagline">Against The Flow</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#top" class="nav-item-active">Home</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#guide">System Guide</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+
+        <div id="nav-auth-container">
+            <a href="login.html" style="border-radius: 30px;" class="btn-cta">Sign In</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+
+        <!-- LEFT SIDE (TEXT) -->
+        <div>
+            <h1>Safety Optimized.<br>Lives Protected.</h1>
+            <p>
+                The Philippines' most advanced real-time flood navigation and disaster reporting platform.
+                Join 5+ users navigating safely through every storm.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#download" class="btn-cta">Download App</a>
+                <a href="#contact" class="btn-cta" style="background: transparent; border: 1.5px solid var(--primary);">
+                    Contact Hub
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE (MAP + NAVIGATOR) -->
+        <div class="hero-map-card">
+
+            <div id="hero-map"></div>
+
+            <div class="hero-route-box">
+                <input type="text" id="hero-start" placeholder="Start Location">
+                <input type="text" id="hero-end" placeholder="Destination">
+                <button onclick="handleSafeRoute()">Safe Route</button>
+                <p id="hero-route-result"></p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="trust-bar">
+
+        <div class="trust-item">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Community-driven
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-route"></i>
+            Crowdsourced flood navigation
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-layer-group"></i>
+            Offline export
+        </div>
+    </div>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h4>Born from Resilience</h4>
+            <h2>One Goal: No More "Going Against the Flow."</h2>
+            <p>DRIFT was founded by students of Phinma University of Pangasinan in Dagupan City who grew tired of the
+                uncertainty every rainy season
+                brought. We realized that while we can't stop the rain, we can certainly stop the danger of not knowing
+                where to go.</p>
+            <br>
+            <p>
+                Today, we aim to support flood awareness by combining weather information with reports shared by people
+                on the ground.
+            </p>
+            <div
+                style="margin-top: 2rem; display: flex; align-items: center; gap: 12px; color: var(--success); font-weight: 700; font-size: 0.9rem;">
+                <span
+                    style="width:12px; height:12px; background:var(--success); border-radius:50%; box-shadow: 0 0 10px var(--success);"></span>
+                LIVE COVERAGE: 33/33 BARANGAYS OPERATIONAL
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h5>33</h5><span>Barangays</span>
+            </div>
+            <div class="stat-box">
+                <h5>5+</h5><span>Active Users</span>
+            </div>
+            <div class="stat-box">
+                <h5>Try Now</h5><span>See It In Action</span>
+            </div>
+            <div class="stat-box">
+                <h5>100%</h5><span>Safe & Secure</span>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="features">
+        <h2 style="text-align: center; font-size: 2.8rem; margin-bottom: 5rem;">What Does System Literally Do</h2>
+        <div class="grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i>
+                <h3>Report Flood</h3>
+                <p>Help your community by providing real-time updates on local flood conditions and hazards.</p>
+
+                <button onclick="handleReport()" class="btn-cta"
+                    style="width: 100%; margin-top: 1rem; background: var(--danger);">
+                    Submit Report
+                </button>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-bullhorn"></i>
+                <h3>Flash Alerts</h3>
+
+                <div class="gauge-container">
+                    <div id="water-gauge" class="gauge-fill"></div>
+                    <div class="gauge-glass"></div>
+                    <div class="gauge-labels">
+                        <span>NORMAL</span>
+                        <span>MODERATE</span>
+                        <span>CRITICAL</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 1.5rem;">
+                    <input type="text" id="area-check" placeholder="Enter Barangay..."
+                        style="flex: 1; padding: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border); color: white; font-size: 0.85rem; outline: none;">
+                    <button onclick="checkRisk()"
+                        style="background: var(--accent); border: none; width: 45px; border-radius: 50px; color: white; cursor: pointer;"><i
+                            class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <div id="risk-display"
+                    style="display: none; margin-bottom: 10px; padding: 8px; border-radius: 8px; text-align: center; font-weight: 800; font-size: 0.8rem;">
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Get push notifications specific to your
+                    Barangay. Check real-time risks above.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-wifi"></i>
+                <h3>Offline Survival</h3>
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <button onclick="simulateExport()" id="export-btn"
+                        style="background: transparent; border: 2px dashed var(--text-muted); color: var(--text-muted); padding: 2rem 1rem; border-radius: 20px; width: 100%; cursor: pointer; transition: 0.3s;">
+                        <i class="fa-solid fa-file-csv" style="margin-bottom: 10px; display: block;"></i>
+                        <span style="font-size: 0.8rem; font-weight: 600;">PREPARE OFFLINE CSV</span>
+                    </button>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Critical safety paths are cached. Click above to
+                    simulate a local data export.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="guide">
+        <h2 style="text-align: center; font-size: 2.8rem; margin-bottom: 3rem;">How to Use Our System</h2>
+        <div class="grid">
+            <div class="feature-card">
+                <div class="guide-img-container"
+                    onclick="openZoom('./assets/Map.png', 'Enter your destination to find the safest, flood-free path.')">
+                    <img src="./assets/Map.png" alt="Navigation">
+                </div>
+                <i class="fa-solid fa-map-location-dot"></i>
+                <h3>1. Smart Navigation</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Use <strong>Route Finder</strong> to set
+                    start/end points. The system initializes a real-time safe map.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="guide-img-container"
+                    onclick="openZoom('./assets/report-guide.png', 'Select your location and water level to alert the community.')">
+                    <img src="./assets/report-guide.png" alt="Report">
+                </div>
+                <i class="fa-solid fa-cloud-showers-heavy"></i>
+                <h3>2. Report a Flood</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Click <strong>Report Flood</strong>. Select
+                    location and risk level to warn others instantly.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="guide-img-container"
+                    onclick="openZoom('./assets/info-guide.png', 'Stay updated with live alerts and export data for offline use.')">
+                    <img src="./assets/info-guide.png" alt="Informed">
+                </div>
+                <i class="fa-solid fa-file-export"></i>
+                <h3>4. Stay Informed</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Check <strong>Flood Alerts</strong> for updates
+                    and <strong>Export CSV</strong> for offline planning.</p>
+            </div>
+
+            <div class="feature-card" style="border-color: var(--danger);">
+                <div class="guide-img-container"
+                    onclick="openZoom('./assets/Emergency.png', 'Instantly access local rescue and medical hotlines.')">
+                    <img src="./assets/Emergency.png" alt="Emergency">
+                </div>
+                <i class="fa-solid fa-phone-volume"></i>
+                <h3>3. Emergency Hub</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Access <strong>Hotlines</strong> to view
+                    critical contacts or initiate simulated emergency calls.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="zoom-modal" onclick="closeZoom()">
+        <img id="zoom-img" src="" alt="Zoomed View">
+        <p id="zoom-text"></p>
+        <p style="color: var(--primary); font-size: 0.7rem; margin-top: 15px;">CLICK ANYWHERE TO CLOSE</p>
+    </div>
+
+    <section id="download">
+        <div class="download-box">
+            <div class="phone-mockup">
+                <div class="app-live-ui">
+                    <div class="app-notification" id="mock-notification"
+                        style="transform: translateY(100px); opacity: 0; transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                        <p style="font-size: 0.75rem; font-weight: 800; color: var(--danger); margin-bottom: 4px;">⚠️
+                            FLOOD WARNING ALONG ROUTE!</p>
+                        <p style="font-size: 0.65rem; color: #fff;">HIGH RISK:
+                            Barangay Pantal.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="download-info">
+                <h2 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 2rem;">Safety is a<br>Tap Away.</h2>
+                <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 1.5rem;">Don't wait for the storm
+                    to
+                    start. Download the mobile app today for real-time routing and emergency SOS features.</p>
+
+                <button onclick="triggerMockAlert()" class="btn-cta"
+                    style="background: var(--danger); font-size: 0.8rem; margin-bottom: 2.5rem; border: none; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-bell"></i> Receive Sample Alert
+                </button>
+
+                <div style="display: flex; gap: 1rem; margin-bottom: 3rem;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Google Play Store" height="50" style="cursor:pointer; width: auto;">
+
+                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1276550400&h=7e5b685730c7100319459cc76a71c9f0"
+                        alt="Download on the App Store" height="50" style="cursor:pointer; width: auto;">
+                </div>
+                <div class="qr-code" style="display: flex; align-items: center; gap: 1.5rem;">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=driftapp"
+                        style="border: 5px solid #fff; border-radius: 12px;">
+                    <p style="font-size: 0.9rem; font-weight: 600;">Scan to Install<br><span
+                            style="font-weight: 400; color: var(--text-muted);">iOS & Android Supported</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-hub">
+            <div class="contact-text">
+                <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Need Assistance?</h2>
+                <p style="color: var(--text-muted); margin-bottom: 3rem;">
+                    Our support team is available 24/7 to help users, responders, and communities using the platform.
+                    Feel free to reach out anytime.
+                </p>
+
+                <div class="contact-method">
+                    <i class="fa-solid fa-headset"></i>
+                    <div>
+                        <p style="font-weight: 700;">Support Hotline</p>
+                        <p style="color: var(--text-muted);">+63 2-800-DRIFT</p>
+                    </div>
+                </div>
+
+                <!-- Email Contact -->
+                <div class="contact-method">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <p style="font-weight: 700;">Email Support</p>
+                        <p style="color: var(--text-muted);">
+                            <a href="" style="color: inherit; text-decoration: none;">
+                                driftAgainstTheFlow@gmail.com
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Facebook Contact -->
+                <div class="contact-method">
+                    <i class="fa-brands fa-facebook"></i>
+                    <div>
+                        <p style="font-weight: 700;">Facebook Page</p>
+                        <p style="color: var(--text-muted);">
+                            <a href="" target="_blank" style="color: inherit; text-decoration: none;">
+                                facebook.com/driftAgainstTheFlow
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <form class="contact-form" id="contactForm" onsubmit="sendReport(event)">
+                <input type="text" id="contactName" placeholder="Your Name" required>
+                <input type="email" id="contactEmail" placeholder="Email Address" required>
+
+                <select id="contactInquiry">
+                    <option value="General">Inquiry Type: General</option>
+                    <option value="How The Flood Navigator Work">Inquiry Type: How The Flood Navigator Work</option>
+                    <option value="Technical Support">Inquiry Type: Technical Support</option>
+                    <option value="Bug Report">Inquiry Type: Bug Report</option>
+                </select>
+
+                <textarea id="contactMessage" rows="5" placeholder="How can we help you today?" required></textarea>
+
+                <button type="submit" class="btn-cta" style="width: 100%; padding: 1.2rem;">
+                    Send to Command Center
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- <div class="creator-badge" onclick="showCreators()"
+        style="position: fixed; bottom: 20px; left: 20px; z-index: 1000; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); padding: 10px 15px; border-radius: 50px; border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; gap: 10px;">
+        <div
+            style="width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success);">
+        </div>
+        <span style="font-size: 0.7rem; font-weight: 700; color: white; letter-spacing: 1px;">PHINMA-UPANG DEVS</span>
+    </div> -->
+
+    <footer>
+        <div class="logo" style="margin-bottom: 1.5rem;">DRIFT <span>COMMAND</span></div>
+        <div style="display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 2.5rem; font-size: 0.9rem;">
+            <a href="#" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
+            <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms of Use</a>
+            <a href="#" style="color: var(--text-muted); text-decoration: none;">Community-driven</a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.4;">&copy; 2026 DRIFT Systems International. Built for a resilient
+            future.</p>
+
+        <a href="admin-dashboard.html">Admin</a>
+    </footer>
+
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <h2>My Account</h2>
+            <div style="margin-top:1.5rem;">
+                <div class="profile-upload-container">
+                    <img id="acc-img-preview" src="https://via.placeholder.com/100" class="modal-profile-preview">
+                    <input type="file" id="profile-upload" class="hidden-input" accept="image/*"
+                        onchange="previewImage(this)">
+
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="btn-upload" onclick="document.getElementById('profile-upload').click()">Change
+                            Photo</button>
+                        <button id="btn-remove-photo" class="btn-upload"
+                            style="border-color: var(--danger); color: var(--danger); display: none;"
+                            onclick="removePhoto()">Remove</button>
+                    </div>
+                </div>
+
+                <label>Email Address:</label>
+                <input type="text" id="acc-email" disabled
+                    style="width:100%; padding:10px; margin:10px 0; background:#334155; border:none; color:white; border-radius: 8px;">
+
+                <label>Username:</label>
+                <input type="text" id="acc-name" placeholder="Enter display name"
+                    style="width:100%; padding:10px; margin:10px 0; background:#1e293b; border:1px solid var(--border); color:white; border-radius: 8px;">
+
+                <button class="btn-cta" onclick="saveAccount()" style="width:100%; margin-top:10px;">Update
+                    Profile</button>
+                <button onclick="closeModals()"
+                    style="background:none; color:gray; border:none; width:100%; margin-top:10px; cursor:pointer;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reportsModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>My Flood Reports</h2>
+            </div>
+            <table id="reportsTable">
+                <thead>
+                    <tr>
+                        <th>Category / Area</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th style="text-align:right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="reportsBody">
+                </tbody>
+            </table>
+            <button onclick="closeModals()"
+                style="background:none; color:gray; border:none; width:100%; margin-top:20px; cursor:pointer;">Close</button>
+        </div>
+    </div>
+
+    
+
+    <div id="trial-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 10, 15, 0.98); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(20px);">
+        <div
+            style="background: #1e293b; padding: 4rem 2rem; border-radius: 32px; border: 1px solid var(--primary); text-align: center; max-width: 500px; box-shadow: 0 0 50px rgba(59, 130, 246, 0.2);">
+            <i class="fa-solid fa-hourglass-half"
+                style="font-size: 5rem; color: var(--primary); margin-bottom: 2rem;"></i>
+            <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1rem; font-weight: 800;">Extend Your Trial</h2>
+            <p style="color: #94a3b8; font-size: 1.1rem; margin-bottom: 2.5rem; line-height: 1.6;">
+                You've reached the guest limit. <strong>Sign in now to unlock a 30-day extended trial</strong> with
+                real-time updates.
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <button onclick="openAuthModal()" class="btn-cta" style="width: 100%; padding: 1.2rem;">
+                    Sign In to Extend Trial
+                </button>
+
+                <a href="#download" onclick="document.getElementById('trial-modal').style.display='none'"
+                    style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600;">
+                    Or Download the Mobile App
+                </a>
+            </div>
+
+            <button onclick="document.getElementById('trial-modal').style.display='none'"
+                style="background:none; border:none; color:gray; margin-top:20px; cursor:pointer; font-size: 0.8rem;">
+                Maybe Later
+            </button>
+        </div>
+    </div>
+
+    <div id="flood-overlay" class="flood-container">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none"
+            shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use href="#gentle-wave" x="48" y="0" fill="rgba(59, 130, 246, 0.7)" />
+                <use href="#gentle-wave" x="48" y="3" fill="rgba(59, 130, 246, 0.5)" />
+                <use href="#gentle-wave" x="48" y="5" fill="rgba(59, 130, 246, 0.3)" />
+                <use href="#gentle-wave" x="48" y="7" fill="var(--primary)" />
+            </g>
+        </svg>
+        <div class="water-body">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+    </div>
+
+    <div id="report-modal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-bullhorn"></i> Submit Flood Report</h2>
+            <div class="contact-form" style="padding: 0;">
+
+                <label style="display:block; margin-bottom: 5px; font-size: 0.9rem;">Select Barangay</label>
+                <select id="flood-location" class="form-control"
+                    style="width: 100%; padding: 1.2rem; background: #0f172a; border: 1px solid var(--border); border-radius: 14px; color: #fff; margin-bottom: 1.2rem;">
+                    <option value="">-- Choose Location --</option>
+                    <option value="Ab Fernandez">Ab Fernandez</option>
+                    <option value="Bacayao Norte">Bacayao Norte</option>
+                    <option value="Bacayao Sur">Bacayao Sur</option>
+                    <option value="Barangay I">Barangay I</option>
+                    <option value="Barangay II">Barangay II</option>
+                    <option value="Barangay IV">Barangay IV</option>
+                    <option value="Bolosan">Bolosan</option>
+                    <option value="Bonuan Boquig">Bonuan Boquig</option>
+                    <option value="Bonuan Binloc">Bonuan Binloc</option>
+                    <option value="Bonuan Gueset">Bonuan Gueset</option>
+                    <option value="Calmay">Calmay</option>
+                    <option value="Carael">Carael</option>
+                    <option value="Caranglaan">Caranglaan</option>
+                    <option value="Dagupan Centro">Dagupan Centro</option>
+                    <option value="Herrero">Herrero</option>
+                    <option value="Lasip Chico">Lasip Chico</option>
+                    <option value="Lasip Grande">Lasip Grande</option>
+                    <option value="Lomboy">Lomboy</option>
+                    <option value="Lucao">Lucao</option>
+                    <option value="Malued">Malued</option>
+                    <option value="Mamalingling">Mamalingling</option>
+                    <option value="Mangin">Mangin</option>
+                    <option value="Mayombo">Mayombo</option>
+                    <option value="Pantal">Pantal</option>
+                    <option value="Poblacion Oeste">Poblacion Oeste</option>
+                    <option value="Pogo Chico">Pogo Chico</option>
+                    <option value="Pogo Grande">Pogo Grande</option>
+                    <option value="Pugaro Suit">Pugaro Suit</option>
+                    <option value="Salapingao">Salapingao</option>
+                    <option value="Salisay">Salisay</option>
+                    <option value="Tambac">Tambac</option>
+                    <option value="Tapuac">Tapuac</option>
+                    <option value="Tebeng">Tebeng</option>
+                </select>
+
+                <label style="display:block; margin-bottom: 5px; font-size: 0.9rem;">Flood Severity</label>
+                <select id="flood-severity" class="form-control"
+                    style="width: 100%; padding: 1.2rem; background: #0f172a; border: 1px solid var(--border); border-radius: 14px; color: #fff; margin-bottom: 1.2rem;">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="submitFloodReport()" class="btn-cta" style="flex: 1;">Broadcast Report</button>
+                    <button onclick="closeReportModal()" class="btn-cta"
+                        style="flex: 1; background: var(--card); border: 1px solid var(--border);">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

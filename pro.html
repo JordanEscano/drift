@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade to Pro | DRIFT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #0ea5e9;
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Entry Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-150%);
+            }
+
+            100% {
+                transform: translateX(150%);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.4);
+            }
+
+            100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            }
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #1e3a8a, transparent),
+                radial-gradient(circle at bottom left, #0f172a, #000);
+        }
+
+        .pro-container {
+            max-width: 900px;
+            width: 90%;
+            text-align: center;
+            padding: 2rem;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, var(--primary), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 3s linear infinite;
+        }
+
+        @keyframes shineText {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 3rem 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .card.featured {
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.9);
+            animation: pulseGlow 3s infinite;
+        }
+
+        /* Shimmer Effect on Pro Card */
+        .card.featured::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.05),
+                    transparent);
+            transform: translateX(-150%);
+            animation: shimmer 4s infinite;
+        }
+
+        .badge {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .price span {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 2.5rem 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            opacity: 0.9;
+            transition: transform 0.2s;
+        }
+
+        .features-list li:hover {
+            transform: translateX(5px);
+            opacity: 1;
+        }
+
+        .btn-upgrade {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            border-radius: 16px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-upgrade:hover {
+            background: var(--accent);
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 3rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        /* Smooth reveal for list items */
+        .features-list li {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .features-list li:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .features-list li:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .features-list li:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .features-list li:nth-child(4) {
+            animation-delay: 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="pro-container">
+        <div class="header">
+            <h1>Elevate Your Safety</h1>
+            <p>Your 7-day trial has ended. Choose a plan to continue accessing real-time flood.</p>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="card">
+                <h3>Basic</h3>
+                <div class="price">$0</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-circle-check"></i> 3 Map Previews daily</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Public Incident Feed</li>
+                    <li><i class="fa-solid fa-circle-xmark" style="color:var(--text-muted)"></i> No real-time alerts
+                    </li>
+                </ul>
+                <button class="btn-upgrade"
+                    style="background: transparent; border: 1px solid var(--border); box-shadow: none;"
+                    onclick="window.location.href='index.html'">Stay on Basic</button>
+            </div>
+
+            <div class="card featured">
+                <div class="badge">RECOMMENDED</div>
+                <h3>DRIFT Pro</h3>
+                <div class="price">$99.99<span>/mo</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Live Maps</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Priority Notifications</li>
+                    <!-- <li><i class="fa-solid fa-circle-check"></i> 30-Day Data History</li> -->
+                    <li><i class="fa-solid fa-circle-check"></i> Exclusive Support</li>
+                </ul>
+                <button class="btn-upgrade" onclick="processPayment()">Upgrade Now</button>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+
+    <script>
+        function processPayment() {
+            // Add a small delay to simulate processing before redirecting
+            const btn = event.target;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.style.opacity = '0.7';
+            btn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                alert("Payment Successful! Welcome to DRIFT Pro.");
+                localStorage.setItem("drift-pro-member", "true");
+                window.location.href = "index.html";
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

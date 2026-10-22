@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIFT - Loading Safety</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #0ea5e9;
+            --bg: #030712;
+            --text: #f8fafc;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+            animation: glowMove 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes glowMove {
+            0% {
+                transform: translate(-10%, -10%) scale(1);
+            }
+
+            100% {
+                transform: translate(10%, 10%) scale(1.1);
+            }
+        }
+
+        .landing-container {
+            text-align: center;
+            z-index: 10;
+            padding: 4rem;
+            border-radius: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .logo-box {
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .logo-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 32px;
+            filter: drop-shadow(0 0 25px rgba(59, 130, 246, 0.4));
+            animation: float 4s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        /* SINGLE CLEAN SPINNING RING */
+        .logo-loader {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--primary);
+            border-bottom: 3px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .title-group h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            background: linear-gradient(180deg, #fff 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .tagline {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .status-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            min-height: 50px;
+            /* Keeps layout stable */
+        }
+
+        .loading-status {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .percentage {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .dot {
+            display: inline-block;
+            animation: dotPulse 1.5s infinite;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glow" style="top: -10%; left: -10%;"></div>
+    <div class="glow" style="bottom: -10%; right: -10%; animation-delay: -5s;"></div>
+
+    <div class="landing-container">
+        <div class="logo-box">
+            <div class="logo-loader"></div>
+            <img src="./assets/Wave Logo.png" alt="DRIFT" class="logo-img">
+        </div>
+
+        <div class="title-group">
+            <h1>DRIFT</h1>
+            <div class="tagline">Against The Flow</div>
+        </div>
+
+        <div class="status-container">
+            <p class="loading-status" id="status-text"></p>
+            <span class="percentage" id="percent-text">0%</span>
+        </div>
+    </div>
+
+    <script>
+        const statusText = document.getElementById('status-text');
+        const percentText = document.getElementById('percent-text');
+
+        const statuses = [
+            "Initializing Neural Link",
+            "Connecting to Satellite",
+            "Syncing Real-Time Data",
+            "Fetching Flood Reports",
+            "Calibrating Topography",
+            "Access Granted"
+        ];
+
+        let progress = 0;
+        let statusIndex = 0;
+
+        // Set initial text immediately
+        statusText.innerHTML = `${statuses[0]}<span class="dot">...</span>`;
+
+        function updateLoading() {
+            progress += Math.random() * 8;
+
+            // Update status text based on progress
+            let currentStatusIndex = Math.floor((progress / 100) * statuses.length);
+            if (currentStatusIndex >= statuses.length) currentStatusIndex = statuses.length - 1;
+
+            if (currentStatusIndex !== statusIndex) {
+                statusIndex = currentStatusIndex;
+                statusText.innerHTML = `${statuses[statusIndex]}<span class="dot">...</span>`;
+            }
+
+            if (progress >= 100) {
+                progress = 100;
+                percentText.innerText = '100%';
+
+                setTimeout(() => {
+                    document.querySelector('.landing-container').style.opacity = '0';
+                    document.querySelector('.landing-container').style.transform = 'scale(1.05)';
+                    document.querySelector('.landing-container').style.transition = 'all 0.8s ease';
+
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 600);
+                }, 500);
+            } else {
+                percentText.innerText = Math.floor(progress) + '%';
+                const nextTick = Math.random() * 300 + 100;
+                setTimeout(updateLoading, nextTick);
+            }
+        }
+
+        // Delay start slightly to let fade-in finish
+        setTimeout(updateLoading, 800);
+    </script>
+</body>
+
+</html>
