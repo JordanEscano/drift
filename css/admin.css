@@ -299,3 +299,72 @@
                 font-size: 1.5rem;
             }
         }
+
+        /* ===== Mobile responsiveness (added) =====
+           body is a flex row, so the sidebar sat BESIDE the content on phones.
+           Stack it on top and turn the menu into a compact wrapping row. */
+        @media (max-width: 768px) {
+
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+                padding: 1rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .sidebar h2 {
+                width: 100%;
+                margin-bottom: 0.6rem;
+                font-size: 1.1rem;
+            }
+
+            .nav-item {
+                width: auto;
+                flex: 1 1 auto;
+                justify-content: center;
+                margin-bottom: 0;
+                padding: 10px 12px;
+                font-size: 0.85rem;
+                gap: 8px;
+            }
+
+            .nav-item.active {
+                border-left: none;
+                border-bottom: 3px solid var(--primary);
+                border-radius: 12px 12px 4px 4px;
+            }
+
+            .sidebar>div[style*="margin-top"] {
+                margin-top: 0 !important;
+                flex: 1 1 auto;
+            }
+
+            .main-content {
+                max-width: 100%;
+            }
+
+            .stat-card {
+                padding: 1.2rem;
+            }
+
+            .stat-card h3 {
+                font-size: 2rem;
+            }
+
+            .table-container[style*="padding"] {
+                padding: 1rem !important;
+            }
+
+            th,
+            td {
+                padding: 0.8rem;
+                white-space: nowrap;
+            }
+        }

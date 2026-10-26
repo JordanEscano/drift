@@ -174,21 +174,71 @@
             position: relative;
             top: 10px;
         }
+
+        /* ===== Mobile responsiveness (added) ===== */
+        @media (max-width: 640px) {
+            .back {
+                margin: 16px 16px 0 16px;
+            }
+
+            .Container {
+                margin: 40px auto 24px;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 16px;
+            }
+
+            .header img {
+                width: 100px;
+            }
+
+            .about {
+                padding: 16px;
+            }
+
+            /* schedule table scrolls inside itself instead of widening the page */
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            th,
+            td {
+                white-space: nowrap;
+            }
+
+            /* hobbies: allow wrapping + shrinking so long labels can't force the page wider */
+            .hobbies {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .hobby {
+                flex: 1 1 90px;
+                min-width: 0;
+                padding: 14px 8px;
+                overflow-wrap: anywhere;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <!-- BACK BUTTON -->
-    <a href="index.html" class="back"><i class="fa-solid fa-arrow-left"></i> Return</a>
+    <a href="../../index.html" class="back"><i class="fa-solid fa-arrow-left"></i> Return</a>
 
     <div class="Container">
 
         <!-- HEADER -->
         <div class="header">
-            <img src="./assets/Troy.png" alt="Profile Picture">
+            <img src="../../assets/images/team/john.png" alt="Profile Picture">
             <div>
-                <h1>AQUINO, TROY DENVER</h1>
+                <h1>Iglesias, John Kyle</h1>
                 <h2>BSITI-02</h2>
             </div>
         </div>
@@ -197,9 +247,8 @@
         <div class="about">
             <b>ABOUT ME</b>
             <p>
-                I am a 1st Year BSIT Student at PHINMA University of Pangasinan. My dream is to become a successful
-                Cybersecurity Professional. I aim to graduate as a highly skilled and competent IT student.
-            </p>
+                I am an altar server and IT student in PHinma University of Pangasinan. Also, i am a student leader as
+                head of Social Communications in our organisation CYM (Campus Youth Ministry).
         </div>
 
         <!-- SUBJECTS -->
@@ -283,9 +332,9 @@
             <b>MY HOBBIES</b>
         </div>
         <div class="hobbies">
-            <div class="hobby">🎬<br>Watching Movies</div>
-            <div class="hobby">🏍️<br>Riding a Motorcycle</div>
+            <div class="hobby">⛪<br>Serving in catholic church </div>
             <div class="hobby">⛹️<br>Playing basketball</div>
+            <div class="hobby">🎶<br>Singing</div>
         </div>
 
         <!-- BUTTON -->

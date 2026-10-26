@@ -245,6 +245,37 @@
         .features-list li:nth-child(4) {
             animation-delay: 0.5s;
         }
+
+        /* ===== Mobile responsiveness (added) ===== */
+        @media (max-width: 640px) {
+            body {
+                align-items: flex-start;
+            }
+
+            .pro-container {
+                width: 100%;
+                padding: 1.5rem 1rem 2.5rem;
+            }
+
+            .header h1 {
+                font-size: 2.4rem;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+                border-radius: 26px;
+            }
+
+            .price {
+                font-size: 3.2rem;
+            }
+        }
     </style>
 </head>
 
@@ -268,7 +299,7 @@
                 </ul>
                 <button class="btn-upgrade"
                     style="background: transparent; border: 1px solid var(--border); box-shadow: none;"
-                    onclick="window.location.href='index.html'">Stay on Basic</button>
+                    onclick="window.location.href='../index.html'">Stay on Basic</button>
             </div>
 
             <div class="card featured">
@@ -285,7 +316,7 @@
             </div>
         </div>
 
-        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        <a href="../index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
     </div>
 
     <script>
@@ -299,7 +330,7 @@
             setTimeout(() => {
                 alert("Payment Successful! Welcome to DRIFT Pro.");
                 localStorage.setItem("drift-pro-member", "true");
-                window.location.href = "index.html";
+                window.location.href = "../index.html";
             }, 1500);
         }
     </script>

@@ -2,8 +2,8 @@
 
 // This checks if the user just arrived. 
 // If they haven't been "redirected" by the landing page, send them there.
-if (!document.referrer.includes("landing.html") && !sessionStorage.getItem('loaded')) {
-    window.location.href = "landing.html";
+if (!document.referrer.includes("pages/landing.html") && !sessionStorage.getItem('loaded')) {
+    window.location.href = "pages/landing.html";
 }
 // Mark as loaded so they don't get stuck in a loop
 sessionStorage.setItem('loaded', 'true');
@@ -32,7 +32,7 @@ function checkTrial() {
                 actionBtn.innerText = "Upgrade to Pro";
                 actionBtn.onclick = function () {
                     // Redirect to your payment or pro info page
-                    window.location.href = "pro.html";
+                    window.location.href = "pages/pro.html";
                 };
             } else {
                 // CASE: GUEST USER EXHAUSTED THEIR 3 CLICKS
@@ -40,7 +40,7 @@ function checkTrial() {
                 modalText.innerHTML = "You've reached the limit of the web preview. <br><b>Sign in for a 30-day extended trial.</b>";
                 actionBtn.innerText = "Sign In to Extend Trial";
                 actionBtn.onclick = function () {
-                    window.location.href = "login.html";
+                    window.location.href = "pages/login.html";
                 };
             }
 
@@ -235,28 +235,28 @@ function showCreators() {
             <h2 style="color: white; margin-bottom: 0.5rem; font-weight: 800;">System Architects</h2>
             <p style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 2rem;">PHINMA University of Pangasinan<br>CITE • Class of 2026</p>
             <div class="modal-team-grid" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                <a href="Jordan.html" class="team-member-link">
-                    <div class="team-circle" style="border-color: #60a5fa;"><img src="./assets/jordan.jpg" alt="Jordan"></div>
+                <a href="pages/team/jordan.html" class="team-member-link">
+                    <div class="team-circle" style="border-color: #60a5fa;"><img src="./assets/images/team/jordan.jpg" alt="Jordan"></div>
                     <span class="role-badge" style="background: rgba(96, 165, 250, 0.1); color: #60a5fa; border: 1px solid #60a5fa;">Web Dev</span>
                     <span class="member-name">Jordan</span>
                 </a>
-                <a href="Stephanie.html" class="team-member-link">
-                    <div class="team-circle" style="border-color: #f472b6;"><img src="./assets/Stephanie.png" alt="Stephanie"></div>
+                <a href="pages/team/stephanie.html" class="team-member-link">
+                    <div class="team-circle" style="border-color: #f472b6;"><img src="./assets/images/team/stephanie.png" alt="Stephanie"></div>
                     <span class="role-badge" style="background: rgba(244, 114, 182, 0.1); color: #f472b6; border: 1px solid #f472b6;">UI/UX</span>
                     <span class="member-name">Stephanie</span>
                 </a>
-                <a href="Troy.html" class="team-member-link">
-                    <div class="team-circle" style="border-color: #fbbf24;"><img src="./assets/troy.png" alt="Troy"></div>
+                <a href="pages/team/troy.html" class="team-member-link">
+                    <div class="team-circle" style="border-color: #fbbf24;"><img src="./assets/images/team/troy.png" alt="Troy"></div>
                     <span class="role-badge" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid #fbbf24;">PM</span>
                     <span class="member-name">Troy</span>
                 </a>
-                <a href="John.html" class="team-member-link">
-                    <div class="team-circle" style="border-color: #34d399;"><img src="./assets/john.png" alt="John"></div>
+                <a href="pages/team/john.html" class="team-member-link">
+                    <div class="team-circle" style="border-color: #34d399;"><img src="./assets/images/team/john.png" alt="John"></div>
                     <span class="role-badge" style="background: rgba(52, 211, 153, 0.1); color: #34d399; border: 1px solid #34d399;">Tester</span>
                     <span class="member-name">John</span>
                 </a>
-                <a href="Ace.html" class="team-member-link">
-                    <div class="team-circle" style="border-color: #a78bfa;"><img src="./assets/ace.png" alt="Ace"></div>
+                <a href="pages/team/ace.html" class="team-member-link">
+                    <div class="team-circle" style="border-color: #a78bfa;"><img src="./assets/images/team/ace.png" alt="Ace"></div>
                     <span class="role-badge" style="background: rgba(167, 139, 250, 0.1); color: #a78bfa; border: 1px solid #a78bfa;">Ducument</span>
                     <span class="member-name">Ace</span>
                 </a>
@@ -319,7 +319,7 @@ function renderAuth() {
     } else {
         // fallback (IMPORTANT)
         authContainer.innerHTML = `
-            <a href="login.html" class="btn-cta" style="border-radius:30px;">Sign In</a>
+            <a href="pages/login.html" class="btn-cta" style="border-radius:30px;">Sign In</a>
         `;
     }
 }
@@ -529,7 +529,7 @@ function openAuthModal() {
     if (trialModal) trialModal.style.display = 'none';
 
     // Redirect to your existing login page
-    window.location.href = "login.html";
+    window.location.href = "pages/login.html";
 }
 
 

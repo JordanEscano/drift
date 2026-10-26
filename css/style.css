@@ -339,7 +339,7 @@
     .app-live-ui {
         width: 100%;
         height: 100%;
-        background: url('.//assets/UI1.png') center;
+        background: url('../assets/images/ui1.png') center;
         background-size: cover;
         padding: 25px;
         display: flex;
@@ -1464,3 +1464,404 @@
             opacity: 0;
         }
     }
+
+/* ==========================================================================
+   MOBILE / TABLET RESPONSIVENESS
+   Appended at the end so existing rules above are left untouched.
+   ========================================================================== */
+
+/* ---------- Tablet & below (<= 992px) ---------- */
+@media (max-width: 992px) {
+
+    /* Anchor links should not hide under the fixed navbar */
+    html {
+        scroll-padding-top: 110px;
+    }
+
+    /* Navbar: logo + sign-in on row 1, section links on a scrollable row 2
+       (the links were previously hidden on small screens, so there was no way
+       to jump to sections) */
+    nav {
+        flex-wrap: wrap;
+        row-gap: 0.4rem;
+        padding: 0.8rem 5% 0.4rem;
+    }
+
+    .nav-links {
+        display: flex;
+        order: 3;
+        width: 100%;
+        gap: 1.4rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    /* Hero: stack text, then the map card (it was squeezed to ~2px wide) */
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 2.5rem;
+        padding: 140px 5% 50px;
+    }
+
+    .hero>* {
+        min-width: 0;
+    }
+
+    .hero p {
+        max-width: 100%;
+    }
+}
+
+/* ---------- Phones & small tablets (<= 768px) ---------- */
+@media (max-width: 768px) {
+
+    /* Never let any text input trigger iOS auto-zoom */
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* Navbar sizing */
+    .nav-logo-img {
+        width: 40px;
+    }
+
+    .logo-wrapper {
+        gap: 10px;
+    }
+
+    .main-title {
+        font-size: 1.35rem;
+        letter-spacing: 1px;
+    }
+
+    .sub-tagline {
+        font-size: 0.6rem;
+        letter-spacing: 1.5px;
+    }
+
+    nav .btn-cta {
+        padding: 0.6rem 1.3rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .profile-btn {
+        padding: 0.4rem 0.8rem;
+        max-width: 160px;
+    }
+
+    .profile-btn span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Spacing */
+    section {
+        padding: 4rem 5%;
+    }
+
+    .trust-bar {
+        padding: 2rem 5%;
+        gap: 1rem;
+    }
+
+    footer {
+        padding: 3rem 5% 2rem;
+    }
+
+    footer>div[style*="display: flex"] {
+        flex-wrap: wrap;
+        gap: 0.8rem 1.5rem !important;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 130px 5% 40px;
+        gap: 2rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.4rem, 12vw, 3.5rem);
+    }
+
+    .hero p {
+        font-size: 1.05rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+        gap: 0.8rem;
+    }
+
+    .hero-buttons .btn-cta {
+        flex: 1 1 140px;
+        text-align: center;
+    }
+
+    #hero-map {
+        height: 260px;
+    }
+
+    /* Section headings that carry large inline font sizes */
+    section>h2[style] {
+        font-size: 2rem !important;
+        margin-bottom: 2.5rem !important;
+    }
+
+    /* Cards / grids */
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: 1.5rem;
+    }
+
+    #guide .grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+
+    .feature-card {
+        padding: 2rem 1.5rem;
+        border-radius: 24px;
+    }
+
+    /* About */
+    .about-section {
+        gap: 2rem;
+        padding: 3rem 5%;
+    }
+
+    .about-content h2 {
+        font-size: 1.9rem;
+    }
+
+    .stats-grid {
+        gap: 0.8rem;
+    }
+
+    .stat-box {
+        padding: 1.2rem 0.8rem;
+        border-radius: 18px;
+    }
+
+    /* Download + Contact boxes */
+    .download-box,
+    .contact-hub {
+        padding: 2rem 1.25rem;
+        gap: 2rem;
+        border-radius: 28px;
+    }
+
+    .phone-mockup {
+        max-width: 100%;
+    }
+
+    .download-info h2 {
+        font-size: 2.2rem !important;
+        margin-bottom: 1.2rem !important;
+    }
+
+    .download-info p {
+        font-size: 1rem !important;
+    }
+
+    .download-info div[style*="gap: 1rem"] {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .download-info .btn-cta {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* QR code is pointless on the phone itself (the 992px rule above was
+       being overridden by an inline style) */
+    .qr-code {
+        display: none !important;
+    }
+
+    .contact-text h2 {
+        font-size: 2.2rem !important;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+        padding: 1rem;
+    }
+
+    /* Modals: scrollable and comfortably sized */
+    .modal {
+        overflow-y: auto;
+    }
+
+    .modal-content {
+        margin: 8% auto;
+        padding: 1.25rem;
+        width: 92%;
+    }
+
+    .modal-content table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    th,
+    td {
+        padding: 10px 8px;
+    }
+
+    #trial-modal>div {
+        padding: 2rem 1.25rem !important;
+        max-width: 92% !important;
+        border-radius: 24px !important;
+    }
+
+    #trial-modal h2 {
+        font-size: 1.8rem !important;
+    }
+
+    #trial-modal i.fa-hourglass-half {
+        font-size: 3.5rem !important;
+        margin-bottom: 1.2rem !important;
+    }
+
+    #zoom-modal img {
+        max-width: 100%;
+    }
+
+    /* Floating status pill must not cover content edge-to-edge */
+    #status-toggle,
+    body>div[style*="position: fixed; bottom: 20px; left: 20px"] {
+        bottom: 12px !important;
+        left: 12px !important;
+    }
+}
+
+/* ---------- Small phones (<= 400px) ---------- */
+@media (max-width: 340px) {
+    .sub-tagline {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .main-title {
+        font-size: 1.25rem;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-box h5 {
+        font-size: 1.8rem;
+    }
+
+    .team-member-link {
+        width: 70px;
+    }
+}
+
+
+/* Let grid/flex children shrink so long emails/URLs wrap instead of widening the page */
+@media (max-width: 768px) {
+
+    .about-section>*,
+    .download-box>*,
+    .contact-hub>* {
+        min-width: 0;
+    }
+
+    .contact-method>div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-method i {
+        flex-shrink: 0;
+    }
+}
+
+
+/* Contact rows: left-aligned list so icons line up; slightly smaller icon/text so emails fit */
+@media (max-width: 768px) {
+
+    .contact-method {
+        justify-content: flex-start;
+        text-align: left;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-method i {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .contact-method>div p {
+        font-size: 0.92rem;
+    }
+}
+
+
+/* Fine-tuning: keep the 4-column Reports table fitting inside the modal, and keep hero button labels on one line */
+@media (max-width: 768px) {
+
+    .modal-content #reportsTable {
+        display: table;
+    }
+
+    #reportsTable th,
+    #reportsTable td {
+        padding: 8px 4px;
+        font-size: 0.8rem;
+    }
+
+    #reportsTable .action-btns i {
+        margin-right: 6px !important;
+    }
+
+    .hero-buttons .btn-cta {
+        padding: 0.85rem 1rem;
+        white-space: nowrap;
+    }
+}
+
+
+@media (max-width: 360px) {
+
+    .modal-content {
+        padding: 1rem;
+    }
+
+    #reportsTable th,
+    #reportsTable td {
+        padding: 6px 3px;
+        font-size: 0.72rem;
+    }
+
+    #reportsTable td small {
+        font-size: 0.68rem;
+    }
+}

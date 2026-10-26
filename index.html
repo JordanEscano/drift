@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DRIFT - Against The Flow</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
@@ -33,7 +33,7 @@
 
     <nav>
         <a href="#top" class="logo-wrapper">
-            <img src="./assets/Wave Logo.png" alt="DRIFT Logo" class="nav-logo-img">
+            <img src="./assets/images/wave-logo.png" alt="DRIFT Logo" class="nav-logo-img">
             <div class="logo-text-group">
                 <span class="main-title">DRIFT</span>
                 <span class="sub-tagline">Against The Flow</span>
@@ -48,7 +48,7 @@
         </ul>
 
         <div id="nav-auth-container">
-            <a href="login.html" style="border-radius: 30px;" class="btn-cta">Sign In</a>
+            <a href="pages/login.html" style="border-radius: 30px;" class="btn-cta">Sign In</a>
         </div>
     </nav>
 
@@ -204,8 +204,8 @@
         <div class="grid">
             <div class="feature-card">
                 <div class="guide-img-container"
-                    onclick="openZoom('./assets/Map.png', 'Enter your destination to find the safest, flood-free path.')">
-                    <img src="./assets/Map.png" alt="Navigation">
+                    onclick="openZoom('./assets/images/guides/map.png', 'Enter your destination to find the safest, flood-free path.')">
+                    <img src="./assets/images/guides/map.png" alt="Navigation">
                 </div>
                 <i class="fa-solid fa-map-location-dot"></i>
                 <h3>1. Smart Navigation</h3>
@@ -215,8 +215,8 @@
 
             <div class="feature-card">
                 <div class="guide-img-container"
-                    onclick="openZoom('./assets/report-guide.png', 'Select your location and water level to alert the community.')">
-                    <img src="./assets/report-guide.png" alt="Report">
+                    onclick="openZoom('./assets/images/guides/report-guide.png', 'Select your location and water level to alert the community.')">
+                    <img src="./assets/images/guides/report-guide.png" alt="Report">
                 </div>
                 <i class="fa-solid fa-cloud-showers-heavy"></i>
                 <h3>2. Report a Flood</h3>
@@ -226,8 +226,8 @@
 
             <div class="feature-card">
                 <div class="guide-img-container"
-                    onclick="openZoom('./assets/info-guide.png', 'Stay updated with live alerts and export data for offline use.')">
-                    <img src="./assets/info-guide.png" alt="Informed">
+                    onclick="openZoom('./assets/images/guides/info-guide.png', 'Stay updated with live alerts and export data for offline use.')">
+                    <img src="./assets/images/guides/info-guide.png" alt="Informed">
                 </div>
                 <i class="fa-solid fa-file-export"></i>
                 <h3>4. Stay Informed</h3>
@@ -237,8 +237,8 @@
 
             <div class="feature-card" style="border-color: var(--danger);">
                 <div class="guide-img-container"
-                    onclick="openZoom('./assets/Emergency.png', 'Instantly access local rescue and medical hotlines.')">
-                    <img src="./assets/Emergency.png" alt="Emergency">
+                    onclick="openZoom('./assets/images/guides/emergency.png', 'Instantly access local rescue and medical hotlines.')">
+                    <img src="./assets/images/guides/emergency.png" alt="Emergency">
                 </div>
                 <i class="fa-solid fa-phone-volume"></i>
                 <h3>3. Emergency Hub</h3>
@@ -378,7 +378,7 @@
         <p style="font-size: 0.8rem; opacity: 0.4;">&copy; 2026 DRIFT Systems International. Built for a resilient
             future.</p>
 
-        <a href="admin-dashboard.html">Admin</a>
+        <a href="pages/admin/dashboard.html">Admin</a>
     </footer>
 
     <div id="accountModal" class="modal">
@@ -549,7 +549,7 @@
             </div>
         </div>
     </div>
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 
